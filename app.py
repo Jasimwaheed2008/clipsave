@@ -140,7 +140,7 @@ def reason(e: Exception) -> str:
     ):
         if any(w in low for w in words):
             return message
-    return "Could not download this video. Check the link or try again later."
+      return "Error: " + str(e)[:300]
 
 
 @app.get("/")
