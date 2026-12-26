@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+yt-dlp[default,curl-cffi]
+imageio-ffmpeg
+deno
+pymongo

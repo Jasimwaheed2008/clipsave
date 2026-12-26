@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipSave: download videos from YouTube, TikTok, Facebook, Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/footer.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/"><span aria-hidden="true">↓</span> ClipSave</a>
+  <nav><a href="#how">How to download</a><a href="#sites">Supported sites</a><span id="who"></span><button id="account" class="ghost" type="button">Log in</button></nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <h1>Paste a link. Keep the video.</h1>
+  <p class="lead">Save public videos as MP4, or just the sound as MP3.</p>
+  <form id="form" class="pastebar" novalidate>
+    <input id="url" type="text" inputmode="url" placeholder="Paste your video link here" aria-label="Video link" autocomplete="off">
+    <button id="paste" type="button" class="ghost" hidden>Paste</button>
+    <button id="find">Find video</button>
+  </form>
+  <ul class="chips" aria-label="Supported sites">
+    <li data-site="youtube">YouTube</li><li data-site="tiktok">TikTok</li><li data-site="facebook">Facebook</li><li data-site="instagram">Instagram</li>
+  </ul>
+  <div id="msg" role="status"></div>
+</div></div>
+<main class="wrap">
+  <section id="result" class="card" hidden>
+    <img id="thumb" alt="" referrerpolicy="no-referrer">
+    <div><h2 id="title"></h2><p id="meta"></p>
+      <div class="row"><select id="quality" aria-label="Quality"><option value="1080">1080p MP4</option><option value="720" selected>720p MP4</option><option value="480">480p MP4</option><option value="360">360p MP4</option><option value="mp3">MP3 audio</option></select><button id="go" type="button">Download</button></div>
+      <progress id="bar" max="100" value="0" hidden></progress>
+      <p id="status" role="status"></p>
+      <a id="again" hidden download>File did not start? Save it here</a>
+    </div>
+  </section>
+  <section id="mine" hidden><div class="bar"><h2>Your downloads</h2><button id="clear" class="ghost" type="button">Clear</button></div><ul id="history"></ul></section>
+  <section id="how"><h2>How to download a video</h2><ol class="steps">
+    <li><h3>Copy the link</h3><p>Open the video, tap Share, then Copy link.</p></li>
+    <li><h3>Paste it above</h3><p>Press Find video. Log in the first time.</p></li>
+    <li><h3>Save the file</h3><p>Choose a quality and press Download.</p></li>
+  </ol></section>
+  <section id="sites"><h2>Supported sites</h2><div class="sites">
+    <article data-site="youtube"><h3>YouTube</h3><p>Videos and Shorts, up to 1080p or MP3.</p></article>
+    <article data-site="tiktok"><h3>TikTok</h3><p>Public videos, including short share links.</p></article>
+    <article data-site="facebook"><h3>Facebook</h3><p>Public videos, Reels and fb.watch links.</p></article>
+    <article data-site="instagram"><h3>Instagram</h3><p>Public Reels and video posts.</p></article>
+  </div></section>
+</main>
+<!--footer-->
+<dialog id="auth">
+  <button id="close" class="ghost" type="button" aria-label="Close">✕</button>
+  <h2 id="authTitle">Log in</h2>
+  <form id="authForm">
+    <input id="name" placeholder="Full name" aria-label="Full name" minlength="2" maxlength="50" autocomplete="name" hidden>
+    <input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+    <input id="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" autocomplete="current-password" minlength="8" maxlength="128" required>
+    <button id="authBtn">Log in</button>
+  </form>
+  <p id="authMsg" role="alert"></p>
+  <button id="swap" class="ghost" type="button">Create an account</button>
+</dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>
